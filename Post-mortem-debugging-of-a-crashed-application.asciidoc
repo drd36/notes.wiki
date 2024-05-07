@@ -1,0 +1,19 @@
+== Linux
+
+Enable crash dump by setting the resource limits:
+
+ ulimit -c unlimited
+
+Find out where crash dumps will be stored:
+
+ cat /proc/sys/kernel/core_pattern
+
+On Windows Subsystem for Linux it says
+
+ /mnt/wslg/dumps/core.%e
+
+Compile your program with debug symbols enabled `+-g+`. Run your app/test/whatever until it crashes. Load the dump alongside the binary into gdb:
+
+ gdb <path_to_your_program> /mnt/wslg/dumps/core.<abbreviated_bin_name>.<some_number>
+
+gdb will show you the line in which the program crashed. Type `+where+` to get the call stack which lead to the cause.
