@@ -17,3 +17,7 @@ Compile your program with debug symbols enabled `+-g+`. Run your app/test/whatev
  gdb <path_to_your_program> /mnt/wslg/dumps/core.<abbreviated_bin_name>.<some_number>
 
 gdb will show you the line in which the program crashed. Type `+where+` to get the call stack which lead to the cause.
+
+== Windows
+
+Use adplus and windbg from WinSDK
